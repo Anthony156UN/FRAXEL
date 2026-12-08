@@ -31,16 +31,14 @@
     if (!mobileMenu?.hidden && !event.target.closest('#mobile-menu, .menu-toggle')) setMenu(false);
   });
 
-  // Entradas escalonadas al hacer scroll: cada elemento se revela una sola vez.
+  // Entradas escalonadas al hacer scroll: se repiten al volver a entrar desde cualquier dirección.
   if (!reduceMotion && 'IntersectionObserver' in window) {
     root.classList.add('motion-ready');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     all('.reveal').forEach(el => revealObserver.observe(el));
   }
 
@@ -132,5 +130,10 @@
   // Un acordeón abierto a la vez para evitar una columna interminable.
   all('.faq-item').forEach(item => item.addEventListener('toggle', () => {
     if (item.open) all('.faq-item').filter(other => other !== item).forEach(other => other.open = false);
+  }));
+  all('.plan-button').forEach(button => button.addEventListener('click', () => {
+    const name = button.closest('article')?.querySelector('h3')?.textContent;
+    const select = query('#contact-service');
+    if (select && [...select.options].some(option => option.value === name)) select.value = name;
   }));
 })();

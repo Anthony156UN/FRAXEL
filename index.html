@@ -11,17 +11,18 @@
   <meta property="og:image:alt" content="Anthony presenta los servicios web de FRAXEL">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FRAXEL | Páginas web, cartas digitales y catálogos">
-  <meta property="og:description" content="Prueba el menú interactivo de Chifa Fayín y cotiza tu web directamente con Anthony.">
+  <meta property="og:description" content="Diseño y desarrollo web, cartas digitales y catálogos para tu negocio.">
   <meta property="og:image" content="https://anthony156un.github.io/FRAXEL/img/fraxel-compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <title>FRAXEL | Diseño y desarrollo web</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="img/anthony-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="img/gallito-saludo.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+<link rel="stylesheet" href="css/redesign.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -56,14 +57,14 @@
   <header class="site-header" id="arriba">
     <div class="header-shell container-wide">
       <a class="brand" href="#inicio" aria-label="FRAXEL - ir al inicio">
-        <span class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="brand-mark" aria-hidden="true">&lt;fx&gt;</span>
         <span>FRAXEL<span class="brand-dot">.</span></span>
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-link active" href="#inicio">Inicio</a>
         <a class="nav-link" href="#beneficios">Beneficios</a>
         <a class="nav-link" href="#planes">Planes</a>
-        <a class="nav-link" href="#portafolio">Proyectos</a>
+        
         <a class="nav-link" href="#nosotros">Sobre mí</a>
         <a class="nav-link" href="#contacto">Contacto</a>
       </nav>
@@ -71,7 +72,7 @@
       <button class="menu-toggle" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Menú desplegable" hidden>
-      <a href="#inicio">Inicio</a><a href="#nosotros">Sobre mí</a><a href="#beneficios">Beneficios</a><a href="#planes">Planes</a><a href="#portafolio">Proyectos</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a>
+      <a href="#inicio">Inicio</a><a href="#nosotros">Sobre mí</a><a href="#beneficios">Beneficios</a><a href="#planes">Planes</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a>
     </nav>
   </header>
 
@@ -81,12 +82,12 @@
       <div class="hero-grid"></div><div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
       <div class="container-wide hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow pill-label"><span class="pulse-dot"></span> DESARROLLO WEB PROFESIONAL <span class="mini-line"></span></p>
-          <h1 id="hero-title">Páginas web para <span class="gradient-text highlight-underline">tu negocio.</span></h1>
-          <p class="lead">Cartas digitales, catálogos y webs de servicios. Tus clientes ven lo que ofreces desde el celular y te escriben por WhatsApp.</p>
+          <p class="eyebrow pill-label"><span class="pulse-dot"></span> TU IDEA. SU SIGUIENTE PASO. <span class="mini-line"></span></p>
+          <h1 id="hero-title">Tu negocio merece<br>una <span class="gradient-text">web propia.</span></h1>
+          <p class="lead">Del menú con QR a tu primera página web. Diseñamos un espacio claro, útil y con la personalidad de tu negocio.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-large" href="#contacto"><svg class="ico"><use href="#i-rocket"/></svg> Solicitar mi web <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-secondary btn-large" href="#portafolio"><svg class="ico"><use href="#i-monitor"/></svg> Ver la demo</a>
+            <a class="btn btn-secondary btn-large" href="#planes">Explorar servicios <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           </div>
           <div class="hero-proofs" aria-label="Características de FRAXEL">
             <div class="proof"><span class="proof-icon"><svg class="ico"><use href="#i-monitor"/></svg></span><span>Diseños<br><strong>responsive</strong></span></div>
@@ -94,34 +95,15 @@
             <div class="proof"><span class="proof-icon"><svg class="ico"><use href="#i-message"/></svg></span><span>Atención<br><strong>directa</strong></span></div>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Anthony, mascota de FRAXEL, presentando diseños web en distintos dispositivos">
-          <img src="img/anthony-hero.webp" alt="Anthony, personaje 3D de FRAXEL, señala ejemplos de páginas web en una laptop y un monitor" width="1070" height="717" fetchpriority="high">
+        <div class="hero-visual" aria-label="Gallito de las rocas, mascota de FRAXEL">
+          <img src="img/gallito-saludo.webp" alt="Gallito blanco de FRAXEL saludando" width="1000" height="1000" fetchpriority="high">
         </div>
       </div>
       <a class="scroll-cue" href="#nosotros" aria-label="Ir a la sección Sobre mí"><span>DESCUBRE MÁS</span><svg class="ico"><use href="#i-chevron"/></svg></a>
     </section>
 
     <!-- 02: ANTHONY + VIDEO REAL -->
-    <section class="about" id="nosotros" aria-labelledby="about-title">
-      <div class="about-backdrop"></div>
-      <div class="container-wide about-layout">
-        <div class="about-media" aria-label="Animación original de Anthony apareciendo dentro de un círculo morado">
-          <picture class="about-poster">
-            <source media="(max-width: 760px)" srcset="img/anthony-poster-mobile.webp">
-            <img src="img/anthony-poster.webp" alt="Anthony aparece sonriente en un círculo morado, señalando hacia la presentación" width="1920" height="1080" loading="lazy">
-          </picture>
-          <video id="anthony-video" class="about-video" playsinline muted preload="none" aria-label="Anthony aparece dentro de un círculo morado, sonríe y señala el texto" data-desktop="videos/anthony-original.mp4" data-mobile="videos/anthony-mobile.mp4"></video>
-        </div>
-        <div class="about-copy reveal">
-          <p class="eyebrow">LA PERSONA DETRÁS DE FRAXEL</p>
-          <h2 id="about-title">¡Hola! Soy <span class="gradient-text">Anthony.</span> <span class="wave-mark" aria-hidden="true">✦</span></h2>
-          <p>Soy estudiante de <strong>Desarrollo de Sistemas de Información</strong>, apasionado por la programación, el diseño y la tecnología.</p>
-          <p>Creé <strong>FRAXEL</strong> para negocios que quieren mostrar sus productos, publicar su carta o presentar sus servicios.</p>
-          <p>Cuando escribas por WhatsApp, hablarás conmigo. Cuéntame cómo atiendes a tus clientes y vemos qué tipo de web te conviene.</p>
-          <p class="about-signature">Tu idea puede ser nuestro próximo gran proyecto. <span>💜</span></p>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- 03: BENEFICIOS -->
     <section class="benefits section-matte section-pad" id="beneficios" aria-labelledby="benefits-title">
@@ -170,60 +152,39 @@
         <div class="plans-grid" aria-label="Cuatro planes de FRAXEL">
           <article class="plan-card led-card reveal" style="--reveal-delay:0.04s">
             <div class="plan-top"><div class="plan-icon led-icon"><svg class="ico"><use href="#i-rocket"/></svg></div><span class="plan-index">01 / 04</span></div>
-            <h3>Esencial</h3><p class="plan-desc">Una sola página para presentar un servicio y recibir consultas.</p>
+            <h3>Web esencial</h3><p class="plan-desc">Una sola página para presentar un servicio y recibir consultas.</p>
             <p class="plan-price">Consultar precio</p>
             <ul class="check-list"><li>Landing page</li><li>Diseño responsive</li><li>Contacto por WhatsApp</li></ul>
-            <a class="plan-button" href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Me%20interesa%20el%20plan%20Esencial%20para%20mi%20negocio.%20%C2%BFPodemos%20cotizarlo%3F" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="plan-button" href="#contacto">Consultar este servicio <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           </article>
           <article class="plan-card led-card reveal" style="--reveal-delay:0.11s">
             <div class="plan-top"><div class="plan-icon led-icon"><svg class="ico"><use href="#i-bag"/></svg></div><span class="plan-index">02 / 04</span></div>
-            <h3>Negocio</h3><p class="plan-desc">Para empresas que necesitan explicar varios servicios y mostrar sus trabajos.</p>
+            <h3>Web de negocio</h3><p class="plan-desc">Para empresas que necesitan explicar varios servicios y mostrar sus trabajos.</p>
             <p class="plan-price">Consultar precio</p>
             <ul class="check-list"><li>Diseño personalizado</li><li>Secciones informativas</li><li>Formulario de contacto opcional</li></ul>
-            <a class="plan-button" href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Me%20interesa%20el%20plan%20Negocio%20para%20mi%20negocio.%20%C2%BFPodemos%20cotizarlo%3F" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="plan-button" href="#contacto">Consultar este servicio <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           </article>
           <article class="plan-card led-card reveal" style="--reveal-delay:0.18s">
             <div class="plan-top"><div class="plan-icon led-icon"><svg class="ico"><use href="#i-shopping"/></svg></div><span class="plan-index">03 / 04</span></div>
             <h3>Catálogo</h3><p class="plan-desc">Para tiendas con productos que el cliente quiere buscar y consultar.</p>
             <p class="plan-price">Consultar precio</p>
             <ul class="check-list"><li>Productos y categorías</li><li>Buscador de productos</li><li>Consultas por WhatsApp</li></ul>
-            <a class="plan-button" href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Me%20interesa%20el%20plan%20Cat%C3%A1logo%20para%20mi%20negocio.%20%C2%BFPodemos%20cotizarlo%3F" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="plan-button" href="#contacto">Consultar este servicio <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
           </article>
-          <article class="plan-card led-card plan-featured reveal" style="--reveal-delay:0.25s">
-            <div class="plan-top"><div class="plan-icon led-icon"><svg class="ico"><use href="#i-bulb"/></svg></div><span class="plan-index">04 / 04</span></div>
-            <h3>Tu idea</h3><p class="plan-desc">Para una carta digital, reservas u otra función propia de tu negocio.</p>
-            <p class="plan-price">Cotización a medida</p>
-            <ul class="check-list"><li>Proyectos personalizados</li><li>Funciones a medida</li><li>Evaluación de tu idea</li></ul>
-            <a class="plan-button plan-button-featured" href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Me%20interesa%20cotizar%20un%20proyecto%20a%20medida%20con%20el%20plan%20Tu%20idea." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp <svg class="ico"><use href="#i-arrow"/></svg></a>
-          </article>
+          <article class="plan-card led-card plan-featured reveal"><div class="plan-top"><div class="led-icon">QR</div><span class="plan-index">04 / 04</span></div><h3>Menú con QR</h3><p class="plan-desc">Tu carta en PDF, disponible desde un enlace que tus clientes escanean.</p><p class="plan-price">Consultar precio</p><ul class="check-list"><li>Carta digital en PDF</li><li>Enlace para compartir</li><li>QR listo para imprimir</li></ul><a class="plan-button" href="#contacto" data-service="Menú con QR">Consultar este servicio <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></article>
         </div>
-        <p class="plans-disclaimer reveal">Antes de empezar, acordamos entregables, revisiones y plazo. La propuesta detalla el dominio, el hosting, su renovación y el costo de cambios posteriores.</p>
+        <div class="payment-options reveal"><div><p class="eyebrow">ELIGE CÓMO EMPEZAR</p><h3>Dos formas de trabajar.</h3><p>El alcance y el precio quedan por escrito antes de empezar.</p></div><article><h4>Pago único</h4><p>Pagas el desarrollo de tu página. Acordamos un adelanto y el saldo de entrega.</p><p class="muted">Dominio y hosting: costo anual indicado por separado. Nuevos cambios se cotizan.</p></article><article><h4>Plan mensual</h4><p>Una cuota inicial y una mensualidad para tu web y el acompañamiento acordado.</p><p class="muted">La propuesta detalla cambios incluidos, alojamiento, renovaciones y permanencia.</p></article></div><p class="plans-disclaimer reveal">¿Necesitas reservas u otra función? También evaluamos proyectos a medida. Antes de empezar, acordamos entregables, revisiones y plazo. La propuesta detalla el dominio, el hosting, su renovación y el costo de cambios posteriores.</p>
       </div>
     </section>
 
     <!-- 05: PORTAFOLIO EN CONSTRUCCIÓN -->
-    <section class="portfolio section-pad" id="portafolio" aria-labelledby="portfolio-title">
-      <div class="container-wide portfolio-container">
-        <div class="section-heading center reveal">
-          <p class="eyebrow">PORTAFOLIO FRAXEL</p>
-          <h2 id="portfolio-title">Prueba una <span class="gradient-text">carta digital.</span></h2>
-        </div>
-        <article class="fayin-feature portfolio-card reveal">
-          <a class="portfolio-image" aria-label="Abrir el menú de demostración de Chifa Fayín" href="demos/chifa-fayin/#menu"><img src="demos/chifa-fayin/mesas.webp" alt="Salón de Chifa Fayín con mesas preparadas para el servicio" loading="lazy"></a>
-          <div class="fayin-copy"><p class="eyebrow">DEMO INTERACTIVA</p><h3>Chifa Fayín</h3>
-            <p>Busca un plato, filtra por sabor y toca su nombre para consultar el precio en mesa y para llevar.</p>
-            <a class="btn btn-primary" href="demos/chifa-fayin/#menu">Probar el menú <span aria-hidden="true">↗</span></a>
-            <a class="link-arrow" href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Prob%C3%A9%20el%20men%C3%BA%20de%20Chifa%20Fay%C3%ADn%20y%20quisiera%20una%20carta%20digital%20para%20mi%20restaurante.">Quiero algo así para mi negocio</a>
-          </div>
-        </article>
-      </div>
-    </section>
+    
 
     <!-- 06: PROCESO -->
     <section class="process section-pad" id="proceso" aria-labelledby="process-title">
       <div class="container-wide">
         <div class="section-heading center reveal"><p class="eyebrow">NUESTRO PROCESO</p><h2 id="process-title">De una idea a una <span class="gradient-text">web real.</span></h2><p>Un proceso claro, cercano y enfocado en lo que tu negocio necesita.</p></div>
-        <div class="steps" id="process-steps">
+        <div class="process-showcase reveal"><img src="img/gallito-creando.webp" width="1000" height="1000" loading="lazy" alt="Gallito de FRAXEL trabajando en una laptop"><div><p class="eyebrow">DISEÑO + DESARROLLO</p><h3>Construimos contigo.<br>Paso a paso.</h3><p>Primero entendemos tu negocio. Después acordamos qué necesita tu web, cómo se verá y cuándo estará lista.</p></div></div><div class="steps" id="process-steps">
           <div class="steps-progress" aria-hidden="true"><span></span></div>
           <article class="step reveal" style="--reveal-delay:0.05s"><div class="step-number">01</div><h3>Conversemos</h3><p>Nos cuentas tu idea y lo que quieres lograr.</p></article>
           <article class="step reveal" style="--reveal-delay:0.11s"><div class="step-number">02</div><h3>Planificamos</h3><p>Definimos secciones, diseño y alcance.</p></article>
@@ -234,6 +195,26 @@
       </div>
     </section>
 
+<section class="about" id="nosotros" aria-labelledby="about-title">
+      <div class="about-backdrop"></div>
+      <div class="container-wide about-layout">
+        <div class="about-media" aria-label="Animación original de Anthony apareciendo dentro de un círculo morado">
+          <picture class="about-poster">
+            <source media="(max-width: 760px)" srcset="img/anthony-poster-mobile.webp">
+            <img src="img/anthony-poster.webp" alt="Anthony aparece sonriente en un círculo morado, señalando hacia la presentación" width="1920" height="1080" loading="lazy">
+          </picture>
+          <video id="anthony-video" class="about-video" playsinline muted preload="none" aria-label="Anthony aparece dentro de un círculo morado, sonríe y señala el texto" data-desktop="videos/anthony-original.mp4" data-mobile="videos/anthony-mobile.mp4"></video>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">LA PERSONA DETRÁS DE FRAXEL</p>
+          <h2 id="about-title">¡Hola! Soy <span class="gradient-text">Anthony.</span> <span class="wave-mark" aria-hidden="true">✦</span></h2>
+          <p>Soy estudiante de <strong>Desarrollo de Sistemas de Información</strong>, apasionado por la programación, el diseño y la tecnología.</p>
+          <p>Creé <strong>FRAXEL</strong> para negocios que quieren mostrar sus productos, publicar su carta o presentar sus servicios.</p>
+          <p>Cuando escribas por WhatsApp, hablarás conmigo. Cuéntame cómo atiendes a tus clientes y vemos qué tipo de web te conviene.</p>
+          <p class="about-signature">Tu idea puede ser nuestro próximo gran proyecto. <span>💜</span></p>
+        </div>
+      </div>
+    </section>
     <!-- 07: FAQ -->
     <section class="faq section-pad" id="preguntas" aria-labelledby="faq-title">
       <div class="container-narrow">
@@ -243,45 +224,23 @@
           <details class="faq-item"><summary>¿Mi página funcionará en celulares?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Sí. Diseñamos sitios adaptables para celulares, tablets y computadoras, con especial atención a la navegación y legibilidad.</p></details>
           <details class="faq-item"><summary>¿El dominio y hosting están incluidos?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Podemos orientarte con el dominio y el hosting. Su costo y renovación se especifican por separado en la propuesta, salvo que acordemos un paquete que los incluya.</p></details>
           <details class="faq-item"><summary>¿Puedo pedir cambios durante el desarrollo?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>Claro. Las revisiones y su alcance se acuerdan antes de empezar para que sepas qué incluye el proyecto.</p></details>
-          <details class="faq-item"><summary>¿Y si tengo una idea diferente?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>¡También podemos conversarla! El plan «Tu idea» está pensado para propuestas personalizadas, catálogos, reservas y otras soluciones web.</p></details>
+          <details class="faq-item"><summary>¿Y si tengo una idea diferente?<svg class="ico"><use href="#i-chevron"/></svg></summary><p>¡También podemos conversarla! Evaluamos propuestas personalizadas, reservas y otras soluciones web según el alcance del proyecto.</p></details>
         </div>
       </div>
     </section>
 
     <!-- 08: CTA FINAL -->
-    <section class="final-pitch section-pad" aria-labelledby="final-title">
-      <div class="container-wide pitch-inner reveal">
-        <div class="pitch-copy">
-          <p class="eyebrow">EL SIGUIENTE PASO EMPIEZA AQUÍ</p>
-          <h2 id="final-title">¿Listo para darle vida a <span class="gradient-text">tu idea?</span></h2>
-          <p>Cuéntanos qué tienes en mente. Podemos ayudarte a crear una presencia digital que represente a tu negocio.</p>
-          <a class="btn btn-primary btn-large" href="#contacto">Hablemos de tu proyecto <svg class="ico"><use href="#i-arrow"/></svg></a>
-          <div class="pitch-highlights"><span><svg class="ico"><use href="#i-check"/></svg> Sin compromiso</span><span><svg class="ico"><use href="#i-check"/></svg> Atención directa</span><span><svg class="ico"><use href="#i-check"/></svg> A tu medida</span></div>
-        </div>
-        <div class="pitch-art" aria-hidden="true"><div class="pitch-orbit pitch-orbit-1"></div><div class="pitch-orbit pitch-orbit-2"></div><div class="pitch-device"><div class="pitch-device-top"><span></span><span></span><span></span><i>FRAXEL</i></div><div class="pitch-device-body"><span class="fake-tag">TU PROYECTO</span><div class="fake-title"></div><div class="fake-title short"></div><div class="fake-lines"></div><div class="fake-button"></div></div></div><div class="pitch-spark pitch-spark-one">✦</div><div class="pitch-spark pitch-spark-two">✳</div></div>
-      </div>
-    </section>
+    
 
     <!-- 09: CONTACTO WHATSAPP -->
-    <section class="contact section-pad" id="contacto" aria-labelledby="contact-title">
-      <div class="container-narrow">
-        <div class="contact-box reveal">
-          <div class="contact-icon"><svg class="ico"><use href="#i-message"/></svg></div>
-          <p class="eyebrow">CONTACTO FRAXEL</p>
-          <h2 id="contact-title">Hablemos de tu <span class="gradient-text">próximo proyecto.</span></h2>
-          <p>¿Tienes una idea o necesitas una página web? Escríbenos directamente por WhatsApp y conversemos sobre lo que necesitas.</p>
-          <a id="contact-whatsapp" class="btn-whatsapp" href="https://wa.me/51902707751?text=Hola%2C%20FRAXEL.%20Estoy%20interesado%20en%20crear%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-whatsapp"/></svg><span>Contáctanos por WhatsApp</span><svg class="ico"><use href="#i-arrow-up"/></svg></a>
-          <span class="contact-note">Sin formularios · Atención personalizada · Sin compromiso</span>
-        </div>
-      </div>
-    </section>
+    <section class="contact section-pad" id="contacto" aria-labelledby="contact-title"><div class="container-wide contact-layout"><div class="contact-copy reveal"><p class="eyebrow">DE LA IDEA AL PRIMER PASO</p><h2 id="contact-title">Hagamos espacio<br>para <span class="gradient-text">tu idea.</span></h2><p>Cuéntame qué negocio tienes y qué te gustaría lograr. Te responderé con las opciones que mejor encajen.</p><img class="contact-mascot" src="img/gallito-contacto.webp" width="1000" height="1000" loading="lazy" alt="Mascota de FRAXEL dando la bienvenida"><a class="btn-whatsapp" href="https://wa.me/51902707751" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-whatsapp"/></svg>Prefiero WhatsApp</a><a class="email-link" href="mailto:anthonylayme201@gmail.com">anthonylayme201@gmail.com</a></div><form class="contact-form reveal" action="https://formsubmit.co/anthonylayme201@gmail.com" method="POST"><h3>Cuéntame tu proyecto</h3><p>Te responderé al correo que indiques.</p><input type="hidden" name="_subject" value="Nueva consulta · FRAXEL"><input type="hidden" name="_url" value="https://anthony156un.github.io/FRAXEL/"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true"><label for="contact-name">Tu nombre</label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required placeholder="¿Cómo te llamas?"><label for="contact-email">Correo electrónico</label><input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="tu@correo.com"><label for="contact-service">¿Qué necesitas?</label><select id="contact-service" name="service" required><option value="">Elige una opción</option><option>Menú con QR</option><option>Web esencial</option><option>Web de negocio</option><option>Catálogo</option><option>Proyecto a medida</option><option>Necesito orientación</option></select><label for="contact-message">Tu idea</label><textarea id="contact-message" name="message" rows="4" minlength="10" maxlength="3000" required placeholder="Cuéntame sobre tu negocio y qué necesitas…"></textarea><label class="consent"><input type="checkbox" required name="consent" value="Acepto el contacto por mi consulta">Acepto que FRAXEL use estos datos para responder mi consulta.</label><p class="form-note">El envío se procesa con FormSubmit. No incluyas contraseñas ni datos de pago.</p><button class="btn btn-primary" type="submit">Enviar consulta <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><p class="form-note">Al continuar podrás completar la verificación de seguridad del envío.</p></form></div></section>
   </main>
 
   <!-- 10: PIE DE PÁGINA -->
   <footer class="site-footer">
     <div class="container-wide footer-upper">
-      <div class="footer-brand"><a class="brand" href="#inicio" aria-label="FRAXEL - volver al inicio"><span class="brand-mark"><svg class="ico"><use href="#i-code"/></svg></span>FRAXEL<span class="brand-dot">.</span></a><p>Diseño y desarrollo web para ideas que merecen destacar.</p></div>
-      <nav aria-label="Enlaces del pie de página" class="footer-nav"><a href="#inicio">Inicio</a><a href="#planes">Planes</a><a href="#portafolio">Proyectos</a><a href="#contacto">Contacto</a></nav>
+      <div class="footer-brand"><a class="brand" href="#inicio" aria-label="FRAXEL - volver al inicio"><span class="brand-mark" aria-hidden="true">&lt;fx&gt;</span>FRAXEL<span class="brand-dot">.</span></a><p>Diseño y desarrollo web para ideas que merecen destacar.</p></div>
+      <nav aria-label="Enlaces del pie de página" class="footer-nav"><a href="#inicio">Inicio</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></nav>
       <a class="footer-contact" href="https://wa.me/51902707751" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-whatsapp"/></svg> Hablemos por WhatsApp</a>
     </div>
     <div class="container-wide footer-bottom"><span>© <span id="year">2026</span> FRAXEL. Todos los derechos reservados.</span><span>Hecho con creatividad <span class="footer-heart">♥</span></span></div>
@@ -291,12 +250,6 @@
   <a class="floating-whatsapp" href="https://wa.me/51902707751?text=Hola%2C%20FRAXEL.%20Quisiera%20informaci%C3%B3n%20sobre%20sus%20servicios%20web." target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp para conversar con FRAXEL" title="Chatea con FRAXEL"><svg class="ico"><use href="#i-whatsapp"/></svg><span class="floating-tooltip">¿Hablamos?</span></a>
 
   <!-- Navegación compacta inferior para móviles -->
-  <nav class="bottom-nav" aria-label="Navegación móvil">
-    <a href="#inicio" aria-label="Inicio"><svg class="ico"><use href="#i-home"/></svg><span>Inicio</span></a>
-    <a href="#beneficios" aria-label="Beneficios"><svg class="ico"><use href="#i-sparkle"/></svg><span>Beneficios</span></a>
-    <a href="#planes" aria-label="Planes"><svg class="ico"><use href="#i-layers"/></svg><span>Planes</span></a>
-    <a href="#portafolio" aria-label="Proyectos"><svg class="ico"><use href="#i-monitor"/></svg><span>Proyectos</span></a>
-    <a href="https://wa.me/51902707751?text=Hola%2C%20Anthony.%20Quisiera%20cotizar%20una%20web%20para%20mi%20negocio." aria-label="Cotizar por WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
-  </nav>
+  
 </body>
 </html>
