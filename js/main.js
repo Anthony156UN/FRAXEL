@@ -131,9 +131,5 @@
   all('.faq-item').forEach(item => item.addEventListener('toggle', () => {
     if (item.open) all('.faq-item').filter(other => other !== item).forEach(other => other.open = false);
   }));
-  all('.plan-button').forEach(button => button.addEventListener('click', () => {
-    const name = button.closest('article')?.querySelector('h3')?.textContent;
-    const select = query('#contact-service');
-    if (select && [...select.options].some(option => option.value === name)) select.value = name;
-  }));
+
 })();
