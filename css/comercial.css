@@ -15,3 +15,22 @@
 
 /* Keep mobile quote targets away from the fixed WhatsApp control. */
 @media(max-width:760px){.service-option{grid-template-columns:minmax(0,1fr);gap:8px}.service-option .plan-button{justify-self:start;min-width:104px}.service-option .plan-button .ico:last-child{display:block}}
+
+/* Portada aprobada: texto, mascota y acciones con orden adaptable. */
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"copy visual" "actions visual";column-gap:36px;row-gap:24px;align-items:center}
+.hero-copy{grid-area:copy;align-self:end;max-width:none}
+.hero-actions{grid-area:actions;align-self:start;position:relative;z-index:2;margin:0;flex-direction:row}
+.hero-visual{grid-area:visual;width:100%;max-width:490px;aspect-ratio:1;margin:0;justify-self:center;inset:auto}
+.hero .lead{margin-bottom:0}.hero h1{max-width:650px;text-wrap:balance}
+.hero-actions .btn-primary{color:#170b23}
+@media(max-width:760px){
+.hero{padding:30px 0 28px}
+.hero-inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual" "actions";gap:18px}
+.hero-copy{text-align:center;width:100%;align-self:auto}
+.hero h1{font-size:clamp(34px,9vw,46px);line-height:1.1;margin:0 auto 16px;max-width:460px}
+.hero .pill-label{justify-content:center;font-size:9px;letter-spacing:1.3px;margin-bottom:18px}.hero .pill-label .mini-line{display:none}
+.hero .lead{font-size:16px;line-height:1.55;max-width:360px;margin:0 auto}
+.hero-visual{width:250px;max-width:70vw;aspect-ratio:1;margin:0 auto}
+.hero-actions{width:100%;display:flex;flex-direction:column;gap:10px;align-self:auto}
+.hero-actions .btn{width:100%;min-height:48px;font-size:14px;padding:13px 18px}
+}
