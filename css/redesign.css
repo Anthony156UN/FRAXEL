@@ -32,3 +32,44 @@ a.floating-whatsapp > .whatsapp-logo{position:absolute;inset:0;margin:auto;displ
 .contact-form .gmail-button > .gmail-logo{display:block;flex:none;width:25px;height:19px;fill:none;stroke:none}
 .contact-form .gmail-button > span{line-height:1.4}
 @media(max-width:760px){a.floating-whatsapp > .whatsapp-logo{width:29px;height:29px}}
+
+/* Contact: compact introduction and two equal, responsive channels. */
+#contacto{padding-block:clamp(48px,6vw,84px);background:radial-gradient(ellipse at 78% 10%,#4e2a701a,transparent 56%),#101015}
+#contacto .contact-balanced{display:block;max-width:1100px}
+#contacto .contact-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,235px);align-items:center;gap:clamp(18px,4vw,64px);margin-bottom:30px}
+#contacto .contact-copy{min-width:0;max-width:730px}
+#contacto .contact-copy .eyebrow{margin:0 0 13px}
+#contacto .contact-copy h2{font-size:clamp(34px,4vw,55px);line-height:1.12;letter-spacing:-.035em;margin:0 0 16px;max-width:700px}
+#contacto .contact-copy>p:not(.eyebrow){max-width:620px;margin:0;font-size:clamp(15px,1.4vw,17px);line-height:1.65}
+#contacto .contact-intro .contact-mascot{display:block;width:100%;height:auto;max-height:205px;aspect-ratio:1;object-fit:contain;object-position:center bottom;margin:0;justify-self:center}
+#contacto .contact-channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+#contacto .contact-channel{min-width:0;display:flex;flex-direction:column;gap:16px;padding:clamp(22px,3vw,32px);border:1px solid #393541;border-radius:20px;background:#1b1922;box-shadow:0 12px 38px #0002;transition:border-color .2s,background .2s}
+#contacto .contact-channel:hover,#contacto .contact-channel:focus-within{border-color:#8560aa;background:#201b2a}
+#contacto .contact-channel-heading{display:flex;align-items:center;gap:14px;min-width:0}
+#contacto .contact-channel-heading>div{min-width:0}
+#contacto .contact-channel-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:13px}
+#contacto .channel-icon-whatsapp{color:#6ee7a2;background:#173b2a}
+#contacto .channel-icon-email{color:#c597ff;background:#38284c}
+#contacto .contact-channel-icon svg{display:block;width:25px;height:25px;margin:0}
+#contacto .contact-channel-label{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--muted);margin:0 0 3px;line-height:1.4}
+#contacto .contact-channel h3{font-size:25px;line-height:1.2;margin:0}
+#contacto .contact-channel-desc{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 4px;flex:1}
+#contacto .contact-channel-action{width:100%;min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;gap:11px;box-sizing:border-box;padding:12px 15px;border-radius:12px;font-size:15px;line-height:1.4;white-space:normal;text-align:center;font-weight:800;box-shadow:none}
+#contacto .contact-channel-action svg{display:block;flex:0 0 auto;width:23px;height:23px;margin:0}
+#contacto .contact-channel-action .gmail-logo{width:25px;height:19px;fill:none;stroke:none}
+#contacto .contact-channel-action.btn-whatsapp{background:#15964e;border:1px solid #42bd77;color:#fff}
+#contacto .contact-channel-action.btn-whatsapp:hover,#contacto .contact-channel-action.btn-whatsapp:focus-visible{background:#18a859;transform:none;box-shadow:0 0 0 3px #42bd7733}
+#contacto .contact-channel-action.gmail-button:hover,#contacto .contact-channel-action.gmail-button:focus-visible{transform:none;box-shadow:0 0 0 3px #ad71ef40}
+#contacto .contact-channel-note{display:block;font-size:12px;line-height:1.5;text-align:center;color:var(--muted);margin:0;overflow-wrap:anywhere}
+#contacto .contact-email-address:hover{text-decoration:underline;color:#c597ff}
+#contacto form[hidden]{display:none!important}
+@media(max-width:640px){
+  #contacto .contact-intro{grid-template-columns:minmax(0,1fr) 94px;gap:12px;margin-bottom:22px}
+  #contacto .contact-copy h2{font-size:clamp(28px,7vw,36px);margin-bottom:12px}
+  #contacto .contact-copy .eyebrow{font-size:10px;letter-spacing:.08em}
+  #contacto .contact-copy>p:not(.eyebrow){font-size:14px}
+  #contacto .contact-intro .contact-mascot{max-height:120px}
+  #contacto .contact-channels{grid-template-columns:minmax(0,1fr);gap:14px}
+  #contacto .contact-channel{padding:22px;gap:14px}
+}
+@media(max-width:350px){#contacto .contact-intro{grid-template-columns:minmax(0,1fr)}#contacto .contact-intro .contact-mascot{width:100px;justify-self:start}}
