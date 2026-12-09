@@ -34,3 +34,10 @@
 .hero-actions{width:100%;display:flex;flex-direction:column;gap:10px;align-self:auto}
 .hero-actions .btn{width:100%;min-height:48px;font-size:14px;padding:13px 18px}
 }
+
+/* Reducir el vacío superior de la portada en pantallas de escritorio. */
+@media(min-width:761px){
+.hero{padding:28px 0 26px}
+.hero-inner{row-gap:20px}
+.hero-visual{max-width:380px}
+}
