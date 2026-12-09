@@ -73,3 +73,17 @@ a.floating-whatsapp > .whatsapp-logo{position:absolute;inset:0;margin:auto;displ
   #contacto .contact-channel{padding:22px;gap:14px}
 }
 @media(max-width:350px){#contacto .contact-intro{grid-template-columns:minmax(0,1fr)}#contacto .contact-intro .contact-mascot{width:100px;justify-self:start}}
+
+/* Anchor the mascot to the card edge, including the image's transparent foot margin.
+   It shares the cards' reveal transform so the wings stay attached during scrolling. */
+#contacto .contact-channels{position:relative;isolation:isolate}
+#contacto .contact-channels > .contact-mascot{
+  position:absolute;right:26px;bottom:100%;z-index:2;
+  width:205px;height:205px;max-height:none;max-width:none;
+  margin:0;object-fit:contain;object-position:center;
+  transform:translateY(8.5%);pointer-events:none;
+}
+@media(max-width:640px){
+  #contacto .contact-intro{grid-template-columns:minmax(0,1fr);margin-bottom:124px}
+  #contacto .contact-channels > .contact-mascot{width:120px;height:120px;right:22px}
+}
