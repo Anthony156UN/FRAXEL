@@ -13,10 +13,13 @@
 - [ ] Verificar WhatsApp, Gmail y correo habitual con un mensaje de prueba autorizado. Preparar consulta NO equivale a enviar.
 
 ## Recursos y QA
-- [ ] Verificar todas las fotos externas, sus créditos y correspondencia; descargar y comprimir copias autorizadas localmente.
-- [ ] Generar capturas auténticas de las tres demos y sustituir las vistas ilustrativas de portada.
-- [ ] Revisar visualmente la nueva hoja única de CSS; las hojas anteriores se conservan como respaldo, no se cargan en index.
-- [ ] Ejecutar QA de navegador: Chromium y WebKit; 320, 360, 390, 430, 768, 1024, 1366, 1920 px; zoom al 200%, teclado, contraste completo, conexiones lentas.
+- [x] Descargar, comprimir y verificar carga de 13 fotografías WebP locales con créditos y fuente documentados.
+- [ ] Revisar correspondencia definitiva de las fotos ilustrativas con cada ficha comercial.
+- [x] Generar tres capturas auténticas y sustituir vistas ilustrativas de portada.
+- [x] Revisar capturas generales de PC y móvil de la hoja única de CSS; hojas anteriores conservadas como respaldo.
+- [ ] Revisión visual detallada en dispositivos reales, contraste y controles.
+- [x] Ejecutar QA de Chromium y WebKit a 320, 360, 390, 430, 768, 1024, 1366 y 1920 px; menú, Escape y foco; cotización y filtros; recursos locales sin red externa.
+- [ ] Completar zoom real al 200%, accesibilidad integral y pruebas de conexiones lentas.
 - [ ] Probar dispositivos Android/iPhone reales y realizar sesiones de uso con diez compradores reales.
 - [ ] Medir Lighthouse y rendimiento real; no presentar una puntuación 10/10 sin evidencia.
 - [ ] Verificar metadatos de redes y enlaces externos en el sitio de prueba.
@@ -34,3 +37,11 @@
 - Capturas reales y resultados: https://github.com/Anthony156UN/FRAXEL/actions/runs/48720608094/artifacts/16490506074
 - Las cuatro comprobaciones de fotos remotas aprobaron en esta ejecución. Pendiente almacenarlas localmente e integrar capturas reales en portada.
 - Se ajustó la prueba para esperar la navegación y verificar el servicio exacto. Revisar el siguiente resultado antes de atribuir el fallo a sincronización o aplicación.
+
+## Validación con recursos locales
+- Segunda ejecución: 80/80, run 48721044920, tras corregir sincronización de la prueba WebKit.
+- Preparación local inicial: 79/80, desbordamiento detectado en Chromium, demo empresarial a 390 px; no se guardaron los recursos por el fallo.
+- Se protegió el reflujo de imágenes y se ajustó la espera de CSS en las pruebas.
+- Ejecución de recursos locales: 80/80, run 48722022632. Confirmación: 13 fotos + 3 capturas WebP, 674878 bytes en total. Guardados en el commit 8407453845a3c538f6b000e8c1f2e217e870323d.
+- Evidencia: https://github.com/Anthony156UN/FRAXEL/actions/runs/48722022632/artifacts/16489929556
+- La rama main permanece intacta. No se ha conectado un receptor ni enviado consultas reales. No equivale a auditoría WCAG completa, Lighthouse ni prueba con compradores físicos.
