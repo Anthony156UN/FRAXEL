@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "img" / "demos"
 OUT.mkdir(parents=True, exist_ok=True)
 DEMOS = ["carta", "catalogo", "web"]
+# La rama se valida de nuevo antes de guardar los recursos.
 PATTERN = re.compile(r'src="(https://images\.pexels\.com/photos/(\d+)/[^"]+)"')
 manifest = {}
 def fetch_photo(url, ident):
