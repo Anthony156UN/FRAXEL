@@ -724,11 +724,11 @@ a.floating-whatsapp::before{animation:none;display:none}
 .v3-quote-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .v3-quote-form .btn-whatsapp,.v3-quote-aside .btn-whatsapp{background:#087d3c;color:#fff;border-color:#53aa76;box-shadow:none}
 .v3-quote-aside{display:grid;gap:12px}
-.v3-quote-aside h3,.v3-quote-aside p,.v3-hours h4{margin:0}
+.v3-quote-aside h3,.v3-quote-aside p{margin:0}
 .v3-quote-aside p{color:var(--muted);line-height:1.6}
 .v3-address{color:var(--purple-soft);overflow-wrap:anywhere;text-decoration:underline}
-.v3-hours{border-top:1px solid var(--line);padding-top:14px}
-.v3-hours p{font-size:14px;margin-top:8px}
+
+
 .v3-quote-form .v3-consent{display:flex;align-items:flex-start;gap:10px;font-weight:400}
 .v3-consent input{flex:none;margin-top:5px;accent-color:var(--purple)}
 .v3-honeypot{position:absolute;left:-10000px}
