@@ -3,7 +3,7 @@
 function choose(value){if([...service.options].some(o=>o.value===value)){service.value=value;if(!result.hidden)prepare()}}
 document.querySelectorAll("[data-quote-service]").forEach(a=>a.addEventListener("click",()=>choose(a.dataset.quoteService)));
 const fromDemo=new URLSearchParams(location.search).get("servicio");if(fromDemo)choose(fromDemo);
-form.addEventListener("submit",e=>{e.preventDefault();if(form.reportValidity()){prepare();message.focus()}});
+form.addEventListener("submit",e=>{e.preventDefault();if(service.checkValidity()){prepare();message.focus()}});$("quote-prepare").disabled=false;
 form.addEventListener("input",e=>{if(!result.hidden&&e.target!==message)prepare()});
 $("quote-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent="Mensaje copiado. Pégalo en tu aplicación de correo o mensajería."}catch{message.focus();message.select();status.textContent="Seleccioné el texto. Usa Ctrl+C o la opción Copiar de tu dispositivo."}});
 ["quote-wa","quote-gmail","quote-mailto"].forEach(id=>$(id).addEventListener("click",()=>{status.textContent="Se abrirá tu aplicación. Revisa y envía el mensaje allí; todavía no confirmamos recepción."}));
