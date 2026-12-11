@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ec3158c3ed0d07cf7e3c77e04b40f0d61b1227c3
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -18,7 +20,7 @@ jobs:
           python - <<'PY'
           import urllib.request, urllib.parse, hashlib
           from pathlib import Path
-          root = "https://rawcdn.githack.com/Anthony156UN/FRAXEL/d1220256ef2a2da8b76eb7852d4d45db122b2df4/"
+          root = "https://rawcdn.githack.com/Anthony156UN/FRAXEL/ec3158c3ed0d07cf7e3c77e04b40f0d61b1227c3/"
           paths = ["index.html", "css/fraxel-v3.css", "js/main.js", "js/cotizacion.js", "img/gallito-orbita-640.webp", "img/demos/preview-carta.webp", "demos/ejemplos/carta.html", "demos/ejemplos/catalogo.html", "demos/ejemplos/web.html"]
           for path in paths:
               req = urllib.request.Request(root+path, headers={"User-Agent":"Mozilla/5.0"})
@@ -26,6 +28,8 @@ jobs:
                   data = response.read()
                   print(path, response.status, response.headers.get("Content-Type"), len(data))
                   assert data == Path(path).read_bytes(), f"Contenido distinto: {path}"
+                  if path == "index.html":
+                      assert b"v3-hours" not in data and "Cotización personalizada, sin compromiso".encode() in data
                   if path.endswith(".html"):
                       assert "text/html" in response.headers.get("Content-Type","")
                   if path.endswith(".css"):
