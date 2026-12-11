@@ -1,0 +1,23 @@
+/* Portada editorial: el contenido sigue siendo HTML accesible. */
+.hero{position:relative;background:radial-gradient(ellipse at 78% 55%,#6e318a30,transparent 52%),#0b0b10;padding:30px 0 24px;isolation:isolate}
+.hero-wordmark{position:absolute;z-index:-1;top:-.06em;left:50%;transform:translateX(-50%);font:900 clamp(110px,17vw,230px)/1 'Outfit',sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #bda1dc22;white-space:nowrap;pointer-events:none;user-select:none}
+.hero-inner{position:relative;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:30px;row-gap:20px}
+.hero-copy{z-index:2}.hero .pill-label{font-size:10px;letter-spacing:1.6px}.hero h1{font-size:clamp(42px,4.8vw,66px);line-height:1.08}.hero .lead{font-size:17px;max-width:480px}
+.hero-visual{max-width:440px;width:100%;aspect-ratio:1;animation:orbit-enter .65s ease-out both}
+.hero-visual img{filter:drop-shadow(0 12px 26px #0004)}
+.hero-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;padding:0;border:1px solid #bda1dc30;border-radius:16px;background:linear-gradient(110deg,#ffffff06,#b577e510);overflow:hidden}
+.hero-services a{display:flex;justify-content:center;align-items:center;gap:10px;padding:18px 16px;color:#f1edf7;font-weight:600;font-size:15px;text-decoration:none;min-height:56px;transition:background .2s}
+.hero-services a+a{border-left:1px solid #bda1dc30}.hero-services a span:first-child{color:#c397ef}.hero-services a span:last-child{margin-left:8px;color:#c397ef}
+.hero-services a:hover{background:#b577e519}.hero-services a:focus-visible{outline:2px solid #cb9dff;outline-offset:-5px}
+#servicio-web,#servicio-restaurante,#servicio-catalogo{scroll-margin-top:110px}
+@keyframes orbit-enter{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:1100px) and (min-width:761px){.hero h1{font-size:42px}.hero-actions .btn{padding:13px 16px}.hero .lead{font-size:16px}}
+@media(max-width:760px){
+.hero{padding:26px 0 22px}.hero-wordmark{top:4px;font-size:24vw;-webkit-text-stroke-color:#bda1dc12}
+.hero-inner{grid-template-columns:minmax(0,1fr);gap:16px}
+.hero .pill-label{font-size:9px;letter-spacing:1px;margin-bottom:16px}.hero h1{font-size:clamp(34px,9vw,46px);margin-bottom:14px}.hero .lead{font-size:16px;max-width:360px}
+.hero-visual{width:min(100%,320px);max-width:320px;margin:0 auto}
+.hero-actions .btn{min-height:48px}.hero-services{grid-template-columns:1fr;margin-top:24px;border-radius:12px}
+.hero-services a{justify-content:flex-start;padding:13px 18px;font-size:14px;min-height:48px}.hero-services a+a{border-left:0;border-top:1px solid #bda1dc20}.hero-services a span:last-child{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.hero-visual{animation:none}.hero-services a{transition:none}}
