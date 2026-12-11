@@ -1,0 +1,48 @@
+/* V3 · Bloque A. Capa temporal; consolidar los estilos en el bloque C. */
+:root{--bg:#0b0b0f;--bg-deep:#08080b;--matte:#15141c;--matte-2:#1c1b25;--panel:#242330;--panel-soft:#2b2938;--line:#5f566e;--purple:#b979ff;--purple-soft:#d7b6ff;--white:#f5f3f9;--muted:#d0ccd9;--muted-2:#bcb7c8;--font-title:'Outfit',Arial,sans-serif;--font-body:'DM Sans','Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--white);font-family:var(--font-body)}
+h1,h2,h3,h4{font-family:var(--font-title)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--purple-soft);outline-offset:3px}
+.btn-primary,.btn-primary:hover,.hero-actions .btn-primary{background:var(--purple);color:#170b23;border-color:var(--purple);box-shadow:none}
+.btn-primary:hover{background:#d7b6ff;border-color:#d7b6ff}
+.btn-secondary{background:var(--panel);border-color:#82758e;color:var(--white)}
+.gradient-text{color:var(--purple-soft);-webkit-text-fill-color:currentColor}
+.site-header{border-color:#383442}.main-nav{gap:16px}.main-nav a{white-space:nowrap}
+#planes,#modalidades,#servicio-restaurante,#servicio-carta,#servicio-web,#servicio-empresarial,#servicio-catalogo,#servicio-mantenimiento{scroll-margin-top:110px}
+#planes{background:var(--matte)}
+#planes .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#planes .v3-service{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:none;transform:none;gap:12px;padding:22px;min-width:0}
+#planes .v3-service:hover,#planes .v3-service:focus-within{border-color:var(--purple);box-shadow:none;transform:none}
+#planes .v3-service:target{outline:2px solid var(--purple);outline-offset:3px}
+.v3-service .service-heading{display:flex;align-items:center;gap:12px}
+.v3-service .led-icon{background:#32283e;border-color:#756085;color:var(--purple-soft);box-shadow:none;flex-shrink:0}
+.v3-service-tag{font-size:12px;line-height:1.4;color:var(--muted)}
+#planes .v3-service h3{font-size:23px;line-height:1.15;margin:0}
+.v3-service-desc{color:var(--muted);font-size:15px;line-height:1.55;margin:0;flex:1}
+.v3-service-detail{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.v3-service-detail summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;font-size:14px;font-weight:700;list-style:none;color:var(--purple-soft)}
+.v3-service-detail summary::-webkit-details-marker{display:none}
+.v3-service-detail summary .ico{width:18px;height:18px;flex:none;transition:transform .2s}
+.v3-service-detail[open] summary .ico{transform:rotate(180deg)}
+.v3-detail-copy{padding-bottom:12px}.v3-detail-copy p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 10px}.v3-detail-copy p:last-child{margin:0}.v3-detail-copy strong{color:var(--white)}
+.v3-service-actions{display:grid;gap:8px;margin-top:auto}.v3-demo-link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:var(--purple-soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#planes .v3-service .plan-button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;margin:0;padding:10px 12px;font-size:14px;font-weight:800;background:#087d3c;color:#fff;border:1px solid #53aa76;border-radius:10px;white-space:normal;text-align:center;box-shadow:none}
+#planes .v3-service .plan-button:hover{background:#086a35}
+.v3-guidance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.v3-guidance h3{font-size:clamp(23px,3vw,30px);margin:0 0 8px}.v3-guidance p:not(.eyebrow){color:var(--muted);margin:0}.v3-guide-links{display:grid;gap:4px}
+.v3-guide-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 10px;border-bottom:1px solid var(--line);color:var(--purple-soft);font-weight:650;font-size:14px}.v3-guide-links a:hover{text-decoration:underline}
+.v3-payments{background:var(--bg);border-block:1px solid #383442}.v3-payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.v3-payment-card{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.v3-payment-card h3{font-size:26px;margin:0 0 10px}.v3-payment-card p,.v3-payment-card li{font-size:15px;color:var(--muted);line-height:1.65}.v3-payment-card ul{list-style:disc;padding-left:22px;margin:12px 0 0}.v3-payment-card li+li{margin-top:6px}
+.v3-payment-note{color:var(--muted);font-size:14px;line-height:1.65;margin:18px 0}.v3-payments .btn{min-height:48px;white-space:normal;text-align:center}
+.demo-section,.process,#contacto{background:var(--matte)}.demo-card,#contacto .contact-channel{background:var(--panel);border-color:var(--line);box-shadow:none}.demo-card:hover,.demo-card:focus-within,#contacto .contact-channel:hover,#contacto .contact-channel:focus-within{border-color:var(--purple);background:var(--panel-soft);box-shadow:none;transform:none}
+.led-card::before,.led-card:hover::before,.led-card:focus-within::before,.led-card.is-lit::before{opacity:0}
+.led-card:hover,.led-card:focus-within,.led-card.is-lit{box-shadow:none;transform:none}
+.led-card:hover .led-icon,.led-card:focus-within .led-icon,.led-card.is-lit .led-icon{box-shadow:none}
+.faq-item[open]{background:var(--matte)}.faq-item summary{min-height:48px}
+#contacto .contact-channel-action.btn-whatsapp,a.floating-whatsapp{background:#087d3c;color:#fff;border-color:#53aa76}
+#contacto .contact-channel-action.btn-whatsapp:hover,#contacto .contact-channel-action.btn-whatsapp:focus-visible,a.floating-whatsapp:hover{background:#086a35;box-shadow:none}
+a.floating-whatsapp::before{animation:none;display:none}
+@media(max-width:1100px){#planes .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#planes .service-grid,.v3-payment-grid,.v3-guidance{grid-template-columns:minmax(0,1fr)}#planes .v3-service,.v3-payment-card,.v3-guidance{padding:18px}#planes .v3-service h3{font-size:22px}.v3-service-actions{padding-right:0}.v3-payments .btn{width:100%}.v3-guidance{gap:12px}#planes .v3-service .plan-button{width:100%;padding-right:12px}.v3-service-desc{font-size:15px}}
+@media(max-width:360px){#planes .v3-service,.v3-payment-card,.v3-guidance{padding:14px}.v3-service-tag{font-size:11px}.v3-service-detail summary{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.v3-service-detail summary .ico{transition:none}}
