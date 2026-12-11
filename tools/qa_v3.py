@@ -151,6 +151,27 @@ def contact_regression(page):
     expect(page.locator("#quote-service")).to_have_value("Página web empresarial")
     return "6 servicios, 3 canales, edición, caracteres, copia y fallback, demo empresarial"
 
+def custom_project(page):
+    for width in (320,390,1366):
+        page.set_viewport_size({"width":width,"height":900})
+        page.goto(BASE+"/index.html")
+        section=page.locator("#proyectos-personalizados")
+        require(section.count()==1,"Bloque de proyectos ausente o duplicado")
+        require(section.locator("li").count()==4,"Alcance incompleto")
+        section.scroll_into_view_if_needed()
+        page.locator("#proyectos-personalizados img").evaluate("el=>el.loading='eager'")
+        page.wait_for_function("document.querySelector('#proyectos-personalizados img').naturalWidth>0")
+        require(section.evaluate("el=>el.getBoundingClientRect().right<=innerWidth+1"),"Bloque desbordado")
+        page.screenshot(path=str(OUT / f"proyecto-personalizado-{width}.png"),animations="disabled")
+        section.locator("[data-quote-service]").click()
+        expect(page.locator("#quote-service")).to_have_value("Proyecto personalizado")
+        page.locator("#quote-details").fill("Idea de prueba personalizada")
+        page.locator("#quote-prepare").click()
+        for id in ("quote-wa","quote-gmail","quote-mailto"):
+            href=unquote(page.locator("#"+id).get_attribute("href"))
+            require("Proyecto personalizado" in href and "Idea de prueba personalizada" in href,"Consulta personalizada incorrecta")
+    return "Bloque, mascota, reflujo y consulta personalizada en 320, 390 y 1366 px"
+
 def no_js(browser):
     ctx=browser.new_context(java_script_enabled=False,viewport={"width":390,"height":844})
     ctx.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
@@ -180,6 +201,7 @@ with sync_playwright() as p:
         check(engine+"/cotizacion",lambda:quote(page))
         check(engine+"/menu",lambda:menu(page))
         check(engine+"/contacto-regresion",lambda:contact_regression(page))
+        check(engine+"/proyecto-personalizado",lambda:custom_project(page))
         check(engine+"/sin-JS",lambda:no_js(browser))
         check(engine+"/carta",lambda:demo(page,PAGES[1],"Fondos","pasta"))
         check(engine+"/catalogo",lambda:demo(page,PAGES[2],"Ropa","clasico"))
