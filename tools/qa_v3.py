@@ -120,6 +120,10 @@ def photos(page,path):
 
 def contact_regression(page):
     page.goto(BASE+"/index.html")
+    require(page.locator(".v3-hours").count()==0,"Horario personal visible")
+    require("Cotización personalizada, sin compromiso" in page.locator(".service-footnote").inner_text(),"Política comercial ausente")
+    require(page.locator(".v3-payment-card").count()==2,"Modalidades incompletas")
+    require(page.locator("#quote-web").count()==0,"Receptor futuro presente")
     links=page.locator(".v3-service [data-quote-service]")
     require(links.count()==6,"Deben existir seis servicios")
     for i in range(6):
