@@ -1,0 +1,28 @@
+name: QA FRAXEL V3 (sin publicar)
+on:
+  push:
+    branches: [v3-bloque-a]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fraxel-v3-qa
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/qa_v3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fraxel-v3-qa
+          path: qa-resultados/
+          if-no-files-found: warn
