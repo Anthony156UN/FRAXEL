@@ -1,135 +1,33 @@
-/* FRAXEL: interacciones livianas, sin dependencias externas. */
-(() => {
-  'use strict';
-  const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const query = (selector) => document.querySelector(selector);
-  const all = (selector) => Array.from(document.querySelectorAll(selector));
-
-  // Mantener el año correcto sin mantenimiento manual.
-  const year = query('#year');
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  // Menú para tablets y zoom. Se cierra al elegir sección o pulsar Escape.
-  const menuButton = query('.menu-toggle');
-  const mobileMenu = query('#mobile-menu');
-  const setMenu = (open) => {
-    if (!mobileMenu || !menuButton) return;
-    mobileMenu.hidden = !open;
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    menuButton.querySelector('use')?.setAttribute('href', open ? '#i-close' : '#i-menu');
-  };
-  menuButton?.addEventListener('click', () => setMenu(mobileMenu.hidden));
-  mobileMenu?.addEventListener('click', (event) => {
-    if (event.target.closest('a')) setMenu(false);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
-  });
-  document.addEventListener('click', (event) => {
-    if (!mobileMenu?.hidden && !event.target.closest('#mobile-menu, .menu-toggle')) setMenu(false);
-  });
-
-  // Entradas escalonadas al hacer scroll: se repiten al volver a entrar desde cualquier dirección.
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    root.classList.add('motion-ready');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      });
-    }, { threshold: 0, rootMargin: '0px' });
-    all('.reveal').forEach(el => revealObserver.observe(el));
-  }
-
-  // Iluminación LED contextual para tarjetas (hover, teclado, toque).
-  all('.led-card').forEach(card => {
-    card.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
-    }, { passive: true });
-    if ('ontouchstart' in window) {
-      card.addEventListener('pointerdown', () => {
-        card.classList.add('is-lit');
-        window.setTimeout(() => card.classList.remove('is-lit'), 700);
-      }, { passive: true });
-    }
-  });
-
-  const sectionLinks = all('.main-nav a, .bottom-nav a');
-  const ids = [...new Set(sectionLinks.map(link => link.getAttribute('href')).filter(href => href?.startsWith('#')).map(href => href.slice(1)))];
-  if ('IntersectionObserver' in window) {
-    const activeObserver = new IntersectionObserver((entries) => {
-      const current = entries.filter(x => x.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!current) return;
-      const id = current.target.id;
-      sectionLinks.forEach(link => {
-        const isCurrent = link.getAttribute('href') === `#${id}`;
-        link.classList.toggle('active', isCurrent);
-        link.classList.toggle('is-current', isCurrent);
-        if (isCurrent) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { threshold: [0.1,0.3,0.5], rootMargin:'-18% 0px -52% 0px' });
-    ids.map(id => document.getElementById(id)).filter(Boolean).forEach(section => activeObserver.observe(section));
-  }
-
-  // El video real de Anthony aparece sólo al llegar a Sobre mí. Termina y queda congelado.
-  const video = query('#anthony-video');
-  if (video && !reduceMotion) {
-    const mobileLayout = window.matchMedia('(max-width:760px)');
-    let observer;
-    const selectVideo = () => {
-      observer?.disconnect();
-      const source = mobileLayout.matches ? video.dataset.mobile : video.dataset.desktop;
-      video.classList.remove('is-playing', 'is-finished');
-      video.src = source;
-      video.load();
-      const playOnce = () => {
-        video.play().then(() => {
-          if (video.getAttribute('src') === source && !video.ended) video.classList.add('is-playing');
-        }).catch(() => {});
-      };
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver((entries, current) => {
-          if (current !== observer || !entries.some(entry => entry.isIntersecting)) return;
-          current.disconnect();
-          playOnce();
-        }, { threshold: 0.38 });
-        observer.observe(query('.about-media'));
-      } else playOnce();
-    };
-    video.addEventListener('ended', () => {
-      video.classList.remove('is-playing');
-      video.classList.add('is-finished');
-    });
-    mobileLayout.addEventListener('change', selectVideo);
-    selectVideo();
-  }
-
-  // Línea de progreso en la sección del proceso.
-  const process = query('#process-steps');
-  const progressBar = query('.steps-progress span');
-  if (process && progressBar && !reduceMotion) {
-    let scheduled = false;
-    const update = () => {
-      const r = process.getBoundingClientRect();
-      const v = Math.max(0, Math.min(1, (window.innerHeight * .76 - r.top) / (r.height + window.innerHeight * .24)));
-      const isVertical = window.matchMedia('(max-width:760px)').matches;
-      progressBar.style.transform = isVertical ? `scaleY(${v})` : `scaleX(${v})`;
-      scheduled = false;
-    };
-    const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', schedule, {passive:true});
-    window.addEventListener('resize', schedule, {passive:true});
-    update();
-  }
-
-  // Un acordeón abierto a la vez para evitar una columna interminable.
-  all('.faq-item').forEach(item => item.addEventListener('toggle', () => {
-    if (item.open) all('.faq-item').filter(other => other !== item).forEach(other => other.open = false);
-  }));
-
+/* FRAXEL V3 — navegación, entrada de contenido y video bajo demanda. */
+(()=>{"use strict";
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width:760px)"),compact=matchMedia("(max-width:1100px)");
+ const year=$("#year");if(year)year.textContent=String(new Date().getFullYear());
+ const menuButton=$(".menu-toggle"),menu=$("#mobile-menu");
+ function setMenu(open,restore=false){if(!menuButton||!menu)return;menu.hidden=!open;menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");menuButton.querySelector("use")?.setAttribute("href",open?"#i-close":"#i-menu");if(restore)menuButton.focus()}
+ menuButton?.addEventListener("click",()=>setMenu(menu.hidden));
+ menu?.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;setMenu(false);const target=document.getElementById(a.hash.slice(1));if(target){if(!target.hasAttribute("tabindex"))target.setAttribute("tabindex","-1");target.focus({preventScroll:true})}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu&&!menu.hidden)setMenu(false,true)});
+ document.addEventListener("click",e=>{if(menu&&!menu.hidden&&!e.target.closest("#mobile-menu,.menu-toggle"))setMenu(false)});
+ compact.addEventListener?.("change",()=>setMenu(false));
+ // Mark the actual active section (including very tall sections), using one scroll handler.
+ const links=all(".main-nav a,.mobile-menu a").filter(a=>a.hash);
+ const sections=[...new Set(links.map(a=>a.hash.slice(1)))].map(id=>document.getElementById(id)).filter(Boolean);
+ let pending=false;function updateNav(){pending=false;const line=($(".site-header")?.getBoundingClientRect().height||80)+30;let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=line)active=section}if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)active=sections.find(s=>s.id==="contacto")||active;for(const a of links){const current=a.hash==="#"+active?.id;a.classList.toggle("active",current);if(current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(updateNav)}}
+ window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.addEventListener("hashchange",schedule);schedule();
+ // Reveal once, never hide text again after scrolling or receiving keyboard focus.
+ if(!reduced.matches&&"IntersectionObserver"in window){const items=all(".reveal");const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}}},{threshold:0});root.classList.add("motion-ready");for(const el of items){io.observe(el);el.addEventListener("focusin",()=>{el.classList.add("is-visible");io.unobserve(el)},{once:true})}}
+ // No video request until its section is visible. On failure or reduced motion the poster stays.
+ const video=$("#anthony-video"),media=$(".about-media");if(video&&media){let observer,visible=false,source="",done=false;
+  function stop(reset){video.pause();if(reset){video.removeAttribute("src");video.load();source="";done=false;video.classList.remove("is-playing","is-finished")}}
+  function play(){if(!visible||reduced.matches||done)return;const next=mobile.matches?video.dataset.mobile:video.dataset.desktop;if(!next)return;if(source!==next){stop(true);source=next;video.src=next}video.play().then(()=>{if(visible&&!reduced.matches&&source===next&&!video.ended)video.classList.add("is-playing")}).catch(()=>{video.classList.remove("is-playing")})}
+  video.addEventListener("ended",()=>{done=true;video.classList.remove("is-playing");video.classList.add("is-finished")});
+  video.addEventListener("error",()=>{video.classList.remove("is-playing","is-finished")});
+  if("IntersectionObserver"in window){observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)play();else if(!done)stop(false)},{threshold:0.2});observer.observe(media)}else{visible=true;play()}
+  mobile.addEventListener?.("change",()=>{stop(true);play()});
+  reduced.addEventListener?.("change",()=>{if(reduced.matches)stop(true);else play()});
+ }
+ for(const item of all(".faq-item"))item.addEventListener("toggle",()=>{if(item.open)for(const other of all(".faq-item"))if(other!==item)other.open=false});
+ const form=$("#quote-form");form?.addEventListener("focusin",()=>document.body.classList.add("quote-focused"));form?.addEventListener("focusout",()=>{requestAnimationFrame(()=>{if(!form.contains(document.activeElement))document.body.classList.remove("quote-focused")})});
 })();
