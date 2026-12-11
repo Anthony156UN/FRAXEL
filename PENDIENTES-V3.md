@@ -28,3 +28,9 @@
 - Video diferido hasta que su sección sea visible, respeto a movimiento reducido.
 - Pruebas automatizadas reproducibles en tools/qa_v3.py. Capturas y resultados dependen de ejecutar el script con navegadores instalados.
 - Main permanece intacta; ningún despliegue autorizado.
+
+## Primera ejecución de QA
+- Run 48720608094: 78/80 aprobadas; dos fallos WebKit al seleccionar servicio desde demos.
+- Capturas reales y resultados: https://github.com/Anthony156UN/FRAXEL/actions/runs/48720608094/artifacts/16490506074
+- Las cuatro comprobaciones de fotos remotas aprobaron en esta ejecución. Pendiente almacenarlas localmente e integrar capturas reales en portada.
+- Se ajustó la prueba para esperar la navegación y verificar el servicio exacto. Revisar el siguiente resultado antes de atribuir el fallo a sincronización o aplicación.
