@@ -11,8 +11,8 @@
  document.addEventListener("click",e=>{if(menu&&!menu.hidden&&!e.target.closest("#mobile-menu,.menu-toggle"))setMenu(false)});
  compact.addEventListener?.("change",()=>setMenu(false));
  // Mark the actual active section (including very tall sections), using one scroll handler.
- const links=all(".main-nav a,.mobile-menu a").filter(a=>a.hash);
- const sections=[...new Set(links.map(a=>a.hash.slice(1)))].map(id=>document.getElementById(id)).filter(Boolean);
+ const links=all(".main-nav a,.mobile-menu a,.header-cta").filter(a=>a.hash);
+ const sections=[...new Set(links.map(a=>a.hash.slice(1)))].map(id=>document.getElementById(id)).filter(Boolean).sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
  let pending=false;function updateNav(){pending=false;const line=($(".site-header")?.getBoundingClientRect().height||80)+30;let active=sections[0];for(const section of sections){if(section.getBoundingClientRect().top<=line)active=section}if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)active=sections.find(s=>s.id==="contacto")||active;for(const a of links){const current=a.hash==="#"+active?.id;a.classList.toggle("active",current);if(current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}}
  function schedule(){if(!pending){pending=true;requestAnimationFrame(updateNav)}}
  window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);window.addEventListener("hashchange",schedule);schedule();
