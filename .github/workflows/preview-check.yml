@@ -1,0 +1,34 @@
+name: Comprobar vista previa V3 (sin despliegue)
+on:
+  push:
+    branches: [v3-preview-check]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar HTML, CSS y recursos externos de vista previa
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib
+          from pathlib import Path
+          root = "https://rawcdn.githack.com/Anthony156UN/FRAXEL/d1220256ef2a2da8b76eb7852d4d45db122b2df4/"
+          paths = ["index.html", "css/fraxel-v3.css", "js/main.js", "js/cotizacion.js", "img/gallito-orbita-640.webp", "img/demos/preview-carta.webp", "demos/ejemplos/carta.html", "demos/ejemplos/catalogo.html", "demos/ejemplos/web.html"]
+          for path in paths:
+              req = urllib.request.Request(root+path, headers={"User-Agent":"Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  data = response.read()
+                  print(path, response.status, response.headers.get("Content-Type"), len(data))
+                  assert data == Path(path).read_bytes(), f"Contenido distinto: {path}"
+                  if path.endswith(".html"):
+                      assert "text/html" in response.headers.get("Content-Type","")
+                  if path.endswith(".css"):
+                      assert "text/css" in response.headers.get("Content-Type","")
+          print("VISTA_PREVIA_HTTP_OK", root+"index.html")
+          PY
