@@ -759,7 +759,7 @@ a.floating-whatsapp::before{animation:none;display:none}
 
 /* Bloque C: accesibilidad, enfoque, dispositivos estrechos y carga diferida. */
 :root{--focus:#e8cdff}
-html{scroll-padding-top:105px}
+html{scroll-padding-top:0}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 [hidden]{display:none!important}
 .motion-ready .reveal:focus-within{opacity:1!important;transform:none!important}
@@ -770,7 +770,7 @@ html{scroll-padding-top:105px}
 .v3-demo-photo{isolation:isolate}
 .v3-demo-photo img{color:var(--white);font-size:14px}
 @media(max-width:760px){
-  html{scroll-padding-top:82px}
+  main section[id],.v3-service[id]{scroll-margin-top:86px}
   .menu-toggle{min-width:44px;min-height:44px}
   .v3-direct-channels{grid-template-columns:minmax(0,1fr) auto}
   .site-footer{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -787,3 +787,5 @@ html{scroll-padding-top:105px}
   .v3-quote-button{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-ready .reveal,.motion-ready .reveal:not(.is-visible){opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(min-width:761px){main section[id],.v3-service[id]{scroll-margin-top:110px}}
