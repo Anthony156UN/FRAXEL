@@ -1,7 +1,7 @@
 name: QA FRAXEL V3 (sin publicar)
 on:
   push:
-    branches: [v3-bloque-a]
+    branches: [v3-bloque-a, 'v3-mejora-*']
   workflow_dispatch:
 permissions:
   contents: read
