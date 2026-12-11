@@ -1,0 +1,24 @@
+name: Validar snapshot de corrección móvil
+on:
+  push:
+    branches: [v3-preview-check]
+    paths: [.github/workflows/mobile-fix-snapshot.yml]
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d45ad5e7c617b6d32bb3ba2928283646196cbc43
+      - name: Guardar sitio exacto para prueba local
+        run: |
+          mkdir -p /tmp/fraxel-fix
+          git archive HEAD | tar -x -C /tmp/fraxel-fix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fraxel-mobile-fix-source
+          path: /tmp/fraxel-fix/
+          include-hidden-files: true
