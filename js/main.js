@@ -59,7 +59,7 @@
   });
 
   const sectionLinks = all('.main-nav a, .bottom-nav a');
-  const ids = ['inicio', 'nosotros', 'beneficios', 'planes', 'portafolio', 'proceso', 'preguntas', 'contacto'];
+  const ids = [...new Set(sectionLinks.map(link => link.getAttribute('href')).filter(href => href?.startsWith('#')).map(href => href.slice(1)))];
   if ('IntersectionObserver' in window) {
     const activeObserver = new IntersectionObserver((entries) => {
       const current = entries.filter(x => x.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
