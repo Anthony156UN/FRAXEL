@@ -33,10 +33,13 @@ def require(condition, message):
 
 def layout(page, path, width, engine):
     page.set_viewport_size({"width": width, "height": 900})
-    page.goto(f"{BASE}/{path}", wait_until="domcontentloaded")
+    page.goto(f"{BASE}/{path}", wait_until="load")
     page.evaluate("document.fonts.ready")
+    page.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
     actual = page.evaluate("({scroll:document.documentElement.scrollWidth, inner:innerWidth})")
-    require(actual["scroll"] <= actual["inner"] + 1, f"Desbordamiento: {actual}")
+    if actual["scroll"] > actual["inner"] + 1:
+        offenders=page.evaluate("Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>({tag:e.tagName,cls:e.className,right:e.getBoundingClientRect().right}))")
+        raise AssertionError(f"Desbordamiento: {actual}; elementos: {offenders}")
     dup = page.evaluate("Array.from(document.querySelectorAll('[id]')).map(e=>e.id).filter((id,i,a)=>a.indexOf(id)!==i)")
     require(not dup, f"IDs repetidos: {dup}")
     anchors = page.evaluate("Array.from(document.querySelectorAll('a[href^=\"#\"]')).map(a=>a.hash.slice(1)).filter(id=>id&&!document.getElementById(id))")
