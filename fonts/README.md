@@ -1,0 +1,1 @@
+Fuentes locales: Outfit y DM Sans, distribuidas por @fontsource-variable bajo SIL Open Font License (licencias adjuntas). Subconjunto latino, pesos variables; acentos españoles incluidos. Sin solicitud a Google Fonts. Fuentes: https://fontsource.org/fonts/outfit y https://fontsource.org/fonts/dm-sans.
