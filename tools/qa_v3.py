@@ -6,7 +6,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, unquote
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "qa-resultados"
@@ -88,8 +88,11 @@ def demo(page,path,category,search):
     require(page.locator(".item:visible").count()==0,"Estado vacío incorrecto")
     page.locator("#reset-search").click()
     require(page.locator(".item:visible").count()==4,"Restablecer incorrecto")
+    expected = "Carta web interactiva" if path.endswith("carta.html") else "Catálogo digital"
     page.locator(".callout a.cta").first.click()
-    require(page.locator("#quote-service").input_value() in ("Carta web interactiva","Catálogo digital"),"Selección desde demo incorrecta")
+    page.wait_for_url("**/index.html?servicio=*#cotizacion")
+    page.wait_for_load_state("domcontentloaded")
+    expect(page.locator("#quote-service")).to_have_value(expected, timeout=5000)
     return "Filtro, búsqueda, restablecimiento y cotización"
 
 def asset_check(page):
