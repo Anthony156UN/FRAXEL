@@ -105,13 +105,12 @@ def asset_check(page):
 
 def photos(page,path):
     page.goto(f"{BASE}/{path}",wait_until="domcontentloaded")
-    imgs=page.locator("img[src*='images.pexels.com']")
-    for img in imgs.all():
-        img.scroll_into_view_if_needed()
-        img.evaluate("el=>el.loading='eager'")
-    page.wait_for_function("Array.from(document.querySelectorAll('img[src*=\"images.pexels.com\"]')).every(i=>i.complete)",timeout=30000)
+    imgs=page.locator("img")
+    require(imgs.count()>0,"No hay imágenes para comprobar")
+    page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')")
+    page.wait_for_function("Array.from(document.images).every(i=>i.complete)",timeout=30000)
     failed=imgs.evaluate_all("els=>els.filter(i=>!i.naturalWidth).map(i=>i.src)")
-    require(not failed,f"Fotos remotas fallidas: {failed}")
+    require(not failed,f"Imágenes fallidas: {failed}")
     page.screenshot(path=str(OUT / f"fotos-{Path(path).stem}.png"),full_page=True,animations="disabled")
     return imgs.count()
 
@@ -136,6 +135,7 @@ with sync_playwright() as p:
         browser.close()
     browser=p.chromium.launch()
     context=browser.new_context(viewport={"width":1366,"height":900},reduced_motion="reduce")
+    context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
     page=context.new_page()
     for path in PAGES:
         check("fotos/"+path,lambda path=path:photos(page,path))
