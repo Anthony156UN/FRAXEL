@@ -1,3 +1,5 @@
+@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/outfit-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url('../fonts/dm-sans-latin-wght-normal.woff2') format('woff2')}
 /* FRAXEL V3: hoja única. Orden de cascada preservado; reglas de componentes retirados descartadas. */
 
 /* Base */
@@ -789,3 +791,14 @@ html{scroll-padding-top:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-ready .reveal,.motion-ready .reveal:not(.is-visible){opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media(min-width:761px){main section[id],.v3-service[id]{scroll-margin-top:110px}}
+
+/* Contacto directo primero; preparación opcional. */
+.v3-quote-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.v3-quote-form h3{margin:0 0 16px}.v3-quote-form h3 small{font-size:.75em;color:var(--muted)}
+.v3-service-actions{display:flex;flex-direction:column;gap:12px}
+.v3-direct-channels{order:1}.v3-demo-link{order:2}
+.v3-service-actions .v3-quote-button{order:3;background:transparent;color:var(--purple-soft);border:1px solid var(--line)}
+.v3-service-actions .v3-quote-button:hover{background:var(--panel-soft)}
+@media(max-width:900px){.v3-quote-layout{grid-template-columns:minmax(0,1fr)}}
+
+body.contact-visible .floating-whatsapp{visibility:hidden;pointer-events:none}

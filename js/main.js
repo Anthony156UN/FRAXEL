@@ -29,5 +29,7 @@
   reduced.addEventListener?.("change",()=>{if(reduced.matches)stop(true);else play()});
  }
  for(const item of all(".faq-item"))item.addEventListener("toggle",()=>{if(item.open)for(const other of all(".faq-item"))if(other!==item)other.open=false});
+ // Hide the floating shortcut while either contact section is on screen.
+ if("IntersectionObserver"in window){const visibleContacts=new Set();const contactObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)visibleContacts.add(e.target);else visibleContacts.delete(e.target)}document.body.classList.toggle("contact-visible",visibleContacts.size>0)},{threshold:0});for(const el of all("#cotizacion,#contacto"))contactObserver.observe(el)}
  const form=$("#quote-form");form?.addEventListener("focusin",()=>document.body.classList.add("quote-focused"));form?.addEventListener("focusout",()=>{requestAnimationFrame(()=>{if(!form.contains(document.activeElement))document.body.classList.remove("quote-focused")})});
 })();

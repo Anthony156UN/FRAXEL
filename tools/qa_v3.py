@@ -1,5 +1,6 @@
 """Pruebas de la rama V3; no envían consultas ni publican el sitio."""
 import json
+import os
 import re
 import threading
 from functools import partial
@@ -62,7 +63,7 @@ def quote(page):
     require("Catálogo digital" in unquote(page.locator("#quote-wa").get_attribute("href") or ""), "WhatsApp incorrecto")
     require("Catálogo digital" in unquote(page.locator("#quote-gmail").get_attribute("href") or ""), "Gmail incorrecto")
     require((page.locator("#quote-mailto").get_attribute("href") or "").startswith("mailto:"), "Correo incorrecto")
-    require(page.locator("#quote-web").is_hidden(), "Receptor sin configurar visible")
+    require(page.locator("#quote-web").count()==0, "Receptor futuro presente")
     require("no se ha enviado" in page.locator("#quote-status").inner_text(), "Estado falso")
     return "Mensaje preparado; sin solicitudes externas"
 
@@ -117,9 +118,53 @@ def photos(page,path):
     page.screenshot(path=str(OUT / f"fotos-{Path(path).stem}.png"),full_page=True,animations="disabled")
     return imgs.count()
 
+def contact_regression(page):
+    page.goto(BASE+"/index.html")
+    links=page.locator(".v3-service [data-quote-service]")
+    require(links.count()==6,"Deben existir seis servicios")
+    for i in range(6):
+        link=links.nth(i)
+        expected=link.get_attribute("data-quote-service")
+        link.click()
+        require(page.locator("#quote-service").input_value()==expected,"Selección incorrecta")
+        page.locator("#quote-prepare").click()
+        for id in ("quote-wa","quote-gmail","quote-mailto"):
+            require(expected in unquote(page.locator("#"+id).get_attribute("href")),id)
+    page.locator("#quote-name").fill("José & María + Ñ")
+    page.locator("#quote-details").fill("Línea 1\n¿Diseño? #50% & más")
+    page.locator("#quote-message").fill("Mi edición: áé & + # ?\nSegunda línea")
+    for id in ("quote-wa","quote-gmail","quote-mailto"):
+        require("Mi edición: áé & + # ?" in unquote(page.locator("#"+id).get_attribute("href")),"Edición no sincronizada")
+    page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(text)=>{window.copied=text}}})")
+    page.locator("#quote-copy").click()
+    require(page.evaluate("window.copied")==page.locator("#quote-message").input_value(),"Copia incorrecta")
+    page.evaluate("()=>{navigator.clipboard.writeText=async()=>{throw Error('denied')}}")
+    page.locator("#quote-copy").click()
+    require("Seleccioné" in page.locator("#quote-status").inner_text(),"Sin alternativa a copia")
+    page.goto(BASE+"/demos/ejemplos/web.html")
+    page.locator(".callout a.cta").first.click()
+    page.wait_for_url("**/index.html?servicio=*#cotizacion")
+    expect(page.locator("#quote-service")).to_have_value("Página web empresarial")
+    return "6 servicios, 3 canales, edición, caracteres, copia y fallback, demo empresarial"
+
+def no_js(browser):
+    ctx=browser.new_context(java_script_enabled=False,viewport={"width":390,"height":844})
+    ctx.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
+    page=ctx.new_page()
+    page.goto(BASE+"/index.html")
+    require(page.locator(".v3-direct-channels a[href^='https://wa.me/']").count()==6,"Sin WhatsApp directo")
+    require(page.locator(".v3-direct-channels a[href^='https://mail.google.com/']").count()==6,"Sin Gmail directo")
+    require(page.locator("a[href^='mailto:']").count()>0,"Sin correo alternativo")
+    require(page.locator("#quote-prepare").is_disabled(),"Preparador sin JS activo")
+    for path in PAGES[1:]:
+        page.goto(BASE+"/"+path)
+        require(page.locator("main").is_visible(),"Demo sin contenido")
+    ctx.close()
+    return "Contacto y cuatro páginas accesibles sin JavaScript"
+
 with sync_playwright() as p:
-    for engine in ("chromium","webkit"):
-        browser=getattr(p,engine).launch()
+    for engine in os.environ.get("QA_ENGINES", "chromium,webkit").split(","):
+        browser=getattr(p,engine).launch(**({"executable_path": os.environ["CHROMIUM_PATH"], "args":["--no-sandbox"]} if engine=="chromium" and os.environ.get("CHROMIUM_PATH") else {}))
         context=browser.new_context(reduced_motion="reduce")
         context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
         page=context.new_page()
@@ -130,13 +175,15 @@ with sync_playwright() as p:
                 check(f"{engine}/{path}/{width}",lambda path=path,width=width:layout(page,path,width,engine))
         check(engine+"/cotizacion",lambda:quote(page))
         check(engine+"/menu",lambda:menu(page))
+        check(engine+"/contacto-regresion",lambda:contact_regression(page))
+        check(engine+"/sin-JS",lambda:no_js(browser))
         check(engine+"/carta",lambda:demo(page,PAGES[1],"Fondos","pasta"))
         check(engine+"/catalogo",lambda:demo(page,PAGES[2],"Ropa","clasico"))
         check(engine+"/recursos-locales",lambda:asset_check(page))
         check(engine+"/errores-JS",lambda:require(not errors,errors))
         context.close()
         browser.close()
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(**({"executable_path": os.environ["CHROMIUM_PATH"], "args":["--no-sandbox"]} if os.environ.get("CHROMIUM_PATH") else {}))
     context=browser.new_context(viewport={"width":1366,"height":900},reduced_motion="reduce")
     context.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
     page=context.new_page()

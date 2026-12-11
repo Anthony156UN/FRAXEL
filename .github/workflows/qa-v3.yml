@@ -20,6 +20,12 @@ jobs:
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium webkit
       - run: python tools/qa_v3.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false axe-core@4.14.1 lighthouse@13.8.0
+      - run: python tools/audit_v3.py
+      - run: node tools/lighthouse_v3.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
