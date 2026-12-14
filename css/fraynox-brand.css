@@ -1,0 +1,6 @@
+/* Identidad FRAYNOX — propuesta sin publicar. Conserva el diseño de V3. */
+.brand-motto{color:var(--purple-soft);font-weight:700;font-size:clamp(14px,1.3vw,17px);line-height:1.5;margin-top:8px}
+.hero-wordmark{font-size:clamp(100px,15vw,210px)}
+.footer-brand .brand{gap:7px;letter-spacing:-.055em;max-width:100%}
+@media(max-width:760px){.hero-wordmark{font-size:21vw}.brand-motto{font-size:14px}}
+@media(max-width:360px){.site-header .brand{font-size:17px;gap:6px}.site-header .brand-mark{font-size:20px}.footer-brand .brand{font-size:24px}}

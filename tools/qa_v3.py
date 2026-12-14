@@ -185,6 +185,21 @@ def custom_project(page):
             require("Proyecto personalizado" in href and "Idea de prueba personalizada" in href,"Consulta personalizada incorrecta")
     return "Bloque, mascota, reflujo y consulta personalizada en 320, 390 y 1366 px"
 
+def brand_preview(page):
+    page.goto(BASE+"/index.html")
+    require("FRAYNOX" in page.title(),"Nombre nuevo ausente")
+    require(page.locator(".site-header .brand").count()==1,"Marca principal ausente")
+    require("FRAYNOX" in page.locator(".site-header .brand").inner_text(),"Nombre de cabecera incorrecto")
+    require("Frank Layme" in page.locator("#about-title").inner_text(),"Identidad del fundador ausente")
+    require("Ideas que nunca duermen" in page.locator(".brand-motto").inner_text(),"Eslogan ausente")
+    require("noindex" in page.locator('meta[name="robots"]').get_attribute("content"),"Borrador indexable")
+    page.locator("#quote-prepare").click()
+    require("FRAYNOX" in page.locator("#quote-message").input_value(),"Nombre anterior en mensaje")
+    for path in PAGES[1:]:
+        page.goto(BASE+"/"+path)
+        require("FRAYNOX" in page.title(),"Demo sin adaptar")
+    return "Identidad, eslogan, consultas y demos; noindex en borrador"
+
 def no_js(browser):
     ctx=browser.new_context(java_script_enabled=False,viewport={"width":390,"height":844})
     ctx.route("**/*",lambda route: route.continue_() if route.request.url.startswith(BASE) else route.abort())
@@ -215,6 +230,7 @@ with sync_playwright() as p:
         check(engine+"/menu",lambda:menu(page))
         check(engine+"/contacto-regresion",lambda:contact_regression(page))
         check(engine+"/proyecto-personalizado",lambda:custom_project(page))
+        check(engine+"/identidad-fraynox",lambda:brand_preview(page))
         check(engine+"/sin-JS",lambda:no_js(browser))
         check(engine+"/carta",lambda:demo(page,PAGES[1],"Fondos","pasta"))
         check(engine+"/catalogo",lambda:demo(page,PAGES[2],"Ropa","clasico"))
