@@ -18,3 +18,5 @@ Antes de publicar: validar marca, dominio/hosting, privacidad, metadatos/social 
 
 ## V4.2.1
 Señalización del servicio seleccionado, enlaces a las cinco demos en servicios y portafolio, navegación sin JS, ajustes de orientación horizontal, reducción de partículas en móvil y pausa fuera de pantalla. Pruebas de contraste/axe y Lighthouse añadidas al flujo de QA. El SEO de laboratorio puede penalizar el noindex deliberado; no retirarlo antes de autorización.
+
+La pausa global detiene la reproducción del tablero; la navegación manual de etapas sigue disponible. Sin JavaScript se mantienen visibles los canales y se solicita indicar manualmente el servicio.

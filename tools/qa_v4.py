@@ -39,6 +39,10 @@ with sync_playwright() as p:
             assert not page.locator("#play").get_attribute("aria-pressed")=="true"
             page.locator("#next").click()
             assert "Estrategia" in page.locator("#stage-title").inner_text()
+            page.locator("#motion").click()
+            assert page.locator("#play").is_disabled()
+            page.locator("#motion").click()
+            assert page.locator("#play").is_enabled()
             page.locator("#board-toggle summary").click()
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
