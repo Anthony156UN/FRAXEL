@@ -27,6 +27,7 @@ with sync_playwright() as p:
             assert page.locator(".service .demo-link").count()==5
             page.locator('[data-service="Catálogo digital"]').click()
             assert page.locator("#service").input_value()=="Catálogo digital"
+            assert "Catálogo digital" in page.locator("#selected-service").inner_text()
             assert "Catálogo digital" in unquote(page.locator("#wa-direct").get_attribute("href"))
             page.locator(".quote-wrap summary").click()
             page.locator("#details").fill("Prueba sin envío")
@@ -35,6 +36,7 @@ with sync_playwright() as p:
             page.locator("#message").fill("Prueba editada")
             assert "Prueba editada" in unquote(page.locator("#send-gmail").get_attribute("href"))
             page.locator("#board-toggle summary").click()
+            assert not page.locator("#play").get_attribute("aria-pressed")=="true"
             page.locator("#next").click()
             assert "Estrategia" in page.locator("#stage-title").inner_text()
             page.locator("#board-toggle summary").click()
@@ -47,6 +49,7 @@ with sync_playwright() as p:
         page=browser.new_page(java_script_enabled=False,viewport={"width":390,"height":844})
         page.goto(base+"/index.html")
         assert page.locator("#wa-direct").is_visible() and page.locator("#gmail-direct").is_visible()
+        assert page.locator("#nav a").first.is_visible()
         page.close()
         for demo in ("menu-qr.html","basica.html","carta.html","web.html","catalogo.html"):
             page=browser.new_page(viewport={"width":390,"height":844})
@@ -54,6 +57,7 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),demo
             page.locator('a[href*="?servicio="]').click()
             assert page.locator("#service").input_value()
+            assert page.locator("#service").input_value() in page.locator("#selected-service").inner_text()
             page.close()
         browser.close()
 assert (ROOT/"demos/ejemplos/menu-demo.pdf").read_bytes().startswith(b"%PDF-")

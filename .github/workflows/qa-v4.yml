@@ -17,6 +17,22 @@ jobs:
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium webkit
       - run: python tools/qa_v4.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false axe-core@4.14.1 lighthouse@13.8.0
+      - run: python tools/audit_v4.py
+      - name: Lighthouse (laboratorio)
+        if: always()
+        run: |
+          mkdir -p qa-resultados
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/fraynox-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          sleep 2
+          npx lighthouse http://127.0.0.1:8765/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=qa-resultados/lighthouse-mobile.json --only-categories=performance,accessibility,best-practices,seo
+          npx lighthouse http://127.0.0.1:8765/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output-path=qa-resultados/lighthouse-desktop.json --only-categories=performance,accessibility,best-practices,seo
+          node -e "for (const mode of ['mobile','desktop']) { const r=require('./qa-resultados/lighthouse-'+mode+'.json'); console.log(mode,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])))) }"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -15,3 +15,6 @@ Ejecutar `python -m http.server 8000` desde la raíz. Abrir http://localhost:800
 No se implementan panel, portal, pagos ni comprobantes. No se transmiten consultas desde el sitio ni se inventan tarifas. Redes actuales conservadas hasta aprobar migración.
 
 Antes de publicar: validar marca, dominio/hosting, privacidad, metadatos/social card, QR final, pruebas con dispositivos físicos y compradores. Retirar noindex y bloqueo robots únicamente con autorización. No fusionar automáticamente.
+
+## V4.2.1
+Señalización del servicio seleccionado, enlaces a las cinco demos en servicios y portafolio, navegación sin JS, ajustes de orientación horizontal, reducción de partículas en móvil y pausa fuera de pantalla. Pruebas de contraste/axe y Lighthouse añadidas al flujo de QA. El SEO de laboratorio puede penalizar el noindex deliberado; no retirarlo antes de autorización.
