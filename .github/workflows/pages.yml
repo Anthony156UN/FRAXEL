@@ -1,4 +1,4 @@
-name: Publicar FRAXEL en GitHub Pages
+name: Publicar sitio en GitHub Pages
 on:
   push:
     branches: [main]
@@ -12,19 +12,19 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Obtener sitio
-        uses: actions/checkout@v4
-      - name: Configurar Pages
-        uses: actions/configure-pages@v5
-      - name: Subir artefacto
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - name: Validar que no sea borrador
+        run: |
+          if grep -q 'noindex,nofollow' index.html; then echo 'Borrador no autorizado para publicar'; exit 1; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Publicar
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
