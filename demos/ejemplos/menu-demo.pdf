@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 859 >>
+stream
+0.12 0.10 0.17 rg 0 660 595 182 re f
+BT /F2 13 Tf 1 1 1 rg 50 795 Td (MESA & SABOR / DEMO) Tj ET
+BT /F2 35 Tf 1 1 1 rg 50 747 Td (Nuestra carta) Tj ET
+BT /F1 13 Tf 0.8 0.75 0.92 rg 50 712 Td (Ejemplo de menu PDF con QR - FRAYNOX) Tj ET
+BT /F2 19 Tf 0.21 0.13 0.35 rg 50 615 Td (ENTRADAS) Tj ET
+BT /F1 15 Tf 0.15 0.13 0.19 rg 50 580 Td (Entrada de la casa) Tj 435 0 Td (S/ 12) Tj ET
+BT /F2 19 Tf 0.21 0.13 0.35 rg 50 505 Td (FONDOS) Tj ET
+BT /F1 15 Tf 0.15 0.13 0.19 rg 50 470 Td (Pollo a la plancha) Tj 435 0 Td (S/ 24) Tj ET
+BT /F1 15 Tf 0.15 0.13 0.19 rg 50 435 Td (Pasta de la casa) Tj 435 0 Td (S/ 22) Tj ET
+BT /F2 19 Tf 0.21 0.13 0.35 rg 50 380 Td (BEBIDAS) Tj ET
+BT /F1 15 Tf 0.15 0.13 0.19 rg 50 345 Td (Limonada) Tj 435 0 Td (S/ 8) Tj ET
+BT /F1 12 Tf 0.35 0.32 0.4 rg 50 85 Td (Negocio ficticio. Precios ilustrativos, no admite pedidos reales.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1305
+%%EOF
